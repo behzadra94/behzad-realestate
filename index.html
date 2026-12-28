@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>زونکن دیجیتال | املاک بهزاد</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f3f5f9;color:#17243a}
+header{background:#101d35;color:white;padding:23px 20px}
+header h2{margin:0;font-size:21px}
+header p{color:#bdc9dc;font-size:12px}
+.container{max-width:1100px;margin:auto;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat,.panel{background:white;border-radius:14px;padding:17px;box-shadow:0 3px 14px #17243a0c}
+.stat span{font-size:12px;color:#77849a}
+.stat strong{display:block;font-size:23px;margin-top:10px;color:#173c70}
+h3{font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+button{border:0;border-radius:9px;padding:12px 15px;background:#173c70;color:white;font-size:13px;cursor:pointer}
+button.secondary{background:#e8edf5;color:#173c70}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #dce2eb;border-radius:9px;font-family:inherit}
+label{font-size:12px;color:#536177}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.property{border:1px solid #e6eaf0;border-radius:12px;padding:15px;margin-top:10px}
+.property h4{margin:0 0 10px}
+.muted{font-size:12px;color:#78869b}
+.price{color:#147b58;font-weight:bold}
+.hidden{display:none}
+nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
+nav button{white-space:nowrap}
+#privateBox{background:#fff5e5;padding:12px;border-radius:10px;margin:10px 0}
+footer{text-align:center;padding:25px;color:#8290a4;font-size:11px}
+@media(max-width:550px){
+.stats{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>زونکن دیجیتال املاک بهزاد</h2>
+<p>سامانه مدیریت فایل های ملکی و دفترچه تلفن</p>
+</header>
+
+<div class="container">
+
+<div class="stats">
+<div class="stat"><span>کل فایل ها</span><strong id="count">۰</strong></div>
+<div class="stat"><span>فایل های موجود</span><strong id="active">۰</strong></div>
+<div class="stat"><span>دفترچه تلفن</span><strong id="contactsCount">۰</strong></div>
+</div>
+
+<nav>
+<button onclick="show('home')">صفحه اصلی</button>
+<button onclick="show('add')">+ ثبت ملک</button>
+<button onclick="show('contacts')">دفترچه تلفن</button>
+<button onclick="show('list')">زونکن فایل ها</button>
+</nav>
+
+<section id="home" class="panel">
+<h3>خوش آمدید به املاک بهزاد</h3>
+<p class="muted">مدیریت و جستجوی فایل های ملکی شما</p>
+<input id="search" placeholder="جستجو نام ملک، منطقه یا نوع ملک..." oninput="render()">
+<div id="latest"></div>
+</section>
+
+<section id="add" class="panel hidden">
+<h3>ثبت فایل جدید</h3>
+<form id="propertyForm">
+<label>عنوان ملک</label>
+<input id="title" required placeholder="مثلاً زمین مسکونی رودسر">
+
+<div class="grid">
+<div><label>نوع ملک</label>
+<select id="type">
+<option>زمین مسکونی</option><option>زمین تجاری</option>
+<option>زمین کشاورزی</option><option>آپارتمان</option>
+<option>ویلا</option><option>مغازه</option><option>باغ</option>
+</select></div>
+<div><label>نوع معامله</label>
+<select id="deal"><option>فروش</option><option>اجاره</option><option>معاوضه</option></select></div>
+</div>
+
+<div class="grid">
+<div><label>شهر و منطقه</label><input id="location" placeholder="مثلاً رودسر، انصاری"></div>
+<div><label>متراژ (متر)</label><input id="area" type="number" min="0" required oninput="calc()"></div>
+</div>
+
+<label>قیمت هر متر (تومان)</label>
+<input id="rate" type="number" min="0" oninput="calc()" placeholder="مثلاً ۱۷۰۰۰۰۰۰">
+
+<div class="property">
+<span class="muted">قیمت کل محاسبه شده:</span>
+<h3 class="price" id="total">۰ تومان</h3>
+</div>
+
+<label>نام مالک</label>
+<input id="owner" placeholder="نام و نام خانوادگی">
+
+<label>شماره تماس مالک</label>
+<input id="phone" type="tel" placeholder="09...">
+
+<label>عکس ملک</label>
+<input id="photos" type="file" accept="image/*" multiple>
+
+<label>توضیحات عمومی ملک</label>
+<textarea id="description" rows="3" placeholder="امکانات، سند، موقعیت و..."></textarea>
+
+<div id="privateBox">
+<strong>🔒 اطلاعات محرمانه مدیر</strong>
+<p class="muted">قیمت واقعی مالک و یادداشت خصوصی</p>
+<label>قیمت متری مالک (تومان)</label>
+<input id="ownerPrice" type="number" placeholder="مثلاً ۱۶۰۰۰۰۰۰">
+<label>یادداشت خصوصی</label>
+<textarea id="privateNote" rows="3" placeholder="توضیحات محرمانه"></textarea>
+</div>
+
+<button type="submit">ذخیره فایل ملک</button>
+<button type="button" class="secondary" onclick="show('home')">بازگشت</button>
+</form>
+</section>
+
+<section id="list" class="panel hidden">
+<h3>زونکن فایل های املاک</h3>
+<div id="properties"></div>
+</section>
+
+<section id="contacts" class="panel hidden">
+<h3>دفترچه تلفن</h3>
+<form id="contactForm">
+<label>نام شخص</label>
+<input id="contactName" required>
+<label>شماره موبایل</label>
+<input id="contactPhone" required>
+<label>نوع شخص</label>
+<select id="contactType"><option>مالک</option><option>خریدار</option><option>مستأجر</option><option>همکار</option></select>
+<button>ذخیره مخاطب</button>
+</form>
+<div id="contactsList"></div>
+</section>
+
+</div>
+
+<footer>املاک بهزاد | زونکن دیجیتال</footer>
+
+<script>
+let properties=JSON.parse(localStorage.getItem('properties')||'[]');
+let contacts=JSON.parse(localStorage.getItem('contacts')||'[]');
+
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const money=n=>fa(n)+' تومان';
+
+function save(){
+localStorage.setItem('properties',JSON.stringify(properties));
+localStorage.setItem('contacts',JSON.stringify(contacts));
+update();
+}
+
+function show(id){
+document.querySelectorAll('.container section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+if(id==='list')render();
+if(id==='contacts')renderContacts();
+}
+
+function calc(){
+let a=Number(document.getElementById('area').value)||0;
+let r=Number(document.getElementById('rate').value)||0;
+document.getElementById('total').textContent=money(a*r);
+}
+
+document.getElementById('propertyForm').onsubmit=async e=>{
+e.preventDefault();
+let files=[...document.getElementById('photos').files];
+let photos=[];
+for(let f of files){
+if(f.size>800000){alert('حجم هر عکس باید کمتر از ۸۰۰ کیلوبایت باشد.');return;}
+photos.push(await new Promise(resolve=>{
+let reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.readAsDataURL(f);
+}));
+}
+properties.unshift({
+id:Date.now(),
+title:title.value,type:type.value,deal:deal.value,
+location:location.value,area:Number(area.value),
+rate:Number(rate.value),owner:owner.value,
+phone:phone.value,description:description.value,
+ownerPrice:Number(ownerPrice.value),
+privateNote:privateNote.value,photos,status:'موجود'
+});
+save();e.target.reset();total.textContent='۰ تومان';
+alert('فایل با موفقیت ثبت شد.');
+show('list');
+};
+
+document.getElementById('contactForm').onsubmit=e=>{
+e.preventDefault();
+contacts.push({name:contactName.value,phone:contactPhone.value,type:contactType.value});
+save();e.target.reset();renderContacts();
+};
+
+function update(){
+count.textContent=fa(properties.length);
+active.textContent=fa(properties.filter(p=>p.status==='موجود').length);
+contactsCount.textContent=fa(contacts.length);
+render();
+}
+
+function render(){
+let q=(document.getElementById('search')?.value||'').trim().toLowerCase();
+let filtered=properties.filter(p=>(p.title+' '+p.location+' '+p.type).toLowerCase().includes(q));
+let html=filtered.map(p=>`
+<div class="property">
+<h4>${p.title}</h4>
+<div class="muted">${p.type} | ${p.location}</div>
+<p>متراژ: ${fa(p.area)} متر</p>
+<p>قیمت متری: ${money(p.rate)}</p>
+<p class="price">قیمت کل: ${money(p.area*p.rate)}</p>
+<p class="muted">مالک: ${p.owner||'ثبت نشده'}</p>
+${p.photos?.length?`<p>${fa(p.photos.length)} عکس ثبت شده</p>`:''}
+<p>${p.description||''}</p>
+<button onclick="share(${p.id})">اشتراک گذاری</button>
+<button class="secondary" onclick="showPrivate(${p.id})">اطلاعات مدیر</button>
+<button class="secondary" onclick="removeProperty(${p.id})">حذف</button>
+<div id="secret${p.id}" class="hidden">
+<p>قیمت مالک: ${money(p.ownerPrice)}</p>
+<p>یادداشت: ${p.privateNote||'ندارد'}</p>
+</div>
+</div>`).join('');
+document.getElementById('properties').innerHTML=html||'<p>هنوز فایلی ثبت نشده است.</p>';
+document.getElementById('latest').innerHTML=properties.slice(0,3).map(p=>`<div class="property">${p.title} - ${money(p.area*p.rate)}</div>`).join('');
+}
+
+function showPrivate(id){
+let el=document.getElementById('secret'+id);
+el.classList.toggle('hidden');
+}
+
+function removeProperty(id){
+if(confirm('این فایل حذف شود؟')){
+properties=properties.filter(p=>p.id!==id);save();
+}
+}
+
+function share(id){
+let p=properties.find(x=>x.id===id);
+let text=`${p.title}\n${p.location}\nمتراژ: ${p.area} متر\nقیمت متری: ${money(p.rate)}\nقیمت کل: ${money(p.area*p.rate)}\n${p.description||''}`;
+if(navigator.share){
+navigator.share({title:p.title,text});
+}else{
+window.open('https://wa.me/?text='+encodeURIComponent(text));
+}
+}
+
+function renderContacts(){
+document.getElementById('contactsList').innerHTML=contacts.map(c=>`
+<div class="property">
+<strong>${c.name}</strong> - ${c.type}
+<p>${c.phone}</p>
+<a href="tel:${c.phone}">تماس با مخاطب</a>
+</div>`).join('')||'<p>مخاطبی ثبت نشده است.</p>';
+}
+
+update();
+</script>
+</body>
+</html>
