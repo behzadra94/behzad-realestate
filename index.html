@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+ <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#102a43">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -727,6 +729,15 @@ function renderContacts(){
 }
 
 update();
+</script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("اپلیکیشن آماده است"))
+      .catch(error => console.log("خطا:", error));
+  });
+}
 </script>
 </body>
 </html>
