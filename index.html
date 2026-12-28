@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -9,33 +8,41 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial;background:#f3f5f9;color:#17243a}
-header{background:#101d35;color:white;padding:23px 20px}
+header{background:#101d35;color:white;padding:22px 18px}
 header h2{margin:0;font-size:21px}
-header p{color:#bdc9dc;font-size:12px}
-.container{max-width:1100px;margin:auto;padding:18px}
+header p{color:#bdc9dc;font-size:12px;margin-bottom:0}
+.container{max-width:1150px;margin:auto;padding:16px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat,.panel{background:white;border-radius:14px;padding:17px;box-shadow:0 3px 14px #17243a0c}
+.stat,.panel{background:white;border-radius:14px;padding:16px;box-shadow:0 3px 14px #17243a0c}
 .stat span{font-size:12px;color:#77849a}
-.stat strong{display:block;font-size:23px;margin-top:10px;color:#173c70}
+.stat strong{display:block;font-size:23px;margin-top:9px;color:#173c70}
 h3{font-size:16px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-button{border:0;border-radius:9px;padding:12px 15px;background:#173c70;color:white;font-size:13px;cursor:pointer}
+button{border:0;border-radius:9px;padding:11px 14px;background:#173c70;color:white;font-size:13px;cursor:pointer}
 button.secondary{background:#e8edf5;color:#173c70}
-input,select,textarea{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #dce2eb;border-radius:9px;font-family:inherit}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #dce2eb;border-radius:9px;font-family:inherit;background:#fff;color:#17243a}
 label{font-size:12px;color:#536177}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.property{border:1px solid #e6eaf0;border-radius:12px;padding:15px;margin-top:10px}
-.property h4{margin:0 0 10px}
-.muted{font-size:12px;color:#78869b}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.property{border:1px solid #e6eaf0;border-radius:12px;padding:14px;margin-top:10px;background:#fff}
+.property h4{margin:0 0 9px}
+.muted{font-size:12px;color:#78869b;line-height:1.9}
 .price{color:#147b58;font-weight:bold}
-.hidden{display:none}
+.hidden{display:none!important}
 nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
 nav button{white-space:nowrap}
 #privateBox{background:#fff5e5;padding:12px;border-radius:10px;margin:10px 0}
-footer{text-align:center;padding:25px;color:#8290a4;font-size:11px}
-@media(max-width:550px){
+footer{text-align:center;padding:24px;color:#8290a4;font-size:11px}
+.filter-panel{background:#f8faff;border:1px solid #e1e8f2;padding:13px;border-radius:12px;margin:12px 0}
+.filter-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.checks{display:flex;flex-wrap:wrap;gap:12px;margin:5px 0 12px}
+.checks label{display:flex;align-items:center;gap:5px}
+.checks input{width:auto;margin:0}
+.result-count{font-size:12px;color:#68768b;margin:10px 0}
+.badge{display:inline-block;background:#edf2fa;color:#345277;padding:4px 8px;border-radius:20px;font-size:11px;margin:2px}
+@media(max-width:650px){
 .stats{grid-template-columns:1fr 1fr}
-.grid{grid-template-columns:1fr}
+.grid,.grid3{grid-template-columns:1fr}
+.container{padding:11px}
 }
 </style>
 </head>
@@ -43,14 +50,14 @@ footer{text-align:center;padding:25px;color:#8290a4;font-size:11px}
 
 <header>
 <h2>زونکن دیجیتال املاک بهزاد</h2>
-<p>سامانه مدیریت فایل های ملکی و دفترچه تلفن</p>
+<p>مدیریت فایل‌های ملکی، جستجوی پیشرفته و دفترچه تلفن</p>
 </header>
 
 <div class="container">
 
 <div class="stats">
-<div class="stat"><span>کل فایل ها</span><strong id="count">۰</strong></div>
-<div class="stat"><span>فایل های موجود</span><strong id="active">۰</strong></div>
+<div class="stat"><span>کل فایل‌ها</span><strong id="count">۰</strong></div>
+<div class="stat"><span>فایل‌های موجود</span><strong id="active">۰</strong></div>
 <div class="stat"><span>دفترچه تلفن</span><strong id="contactsCount">۰</strong></div>
 </div>
 
@@ -58,44 +65,150 @@ footer{text-align:center;padding:25px;color:#8290a4;font-size:11px}
 <button onclick="show('home')">صفحه اصلی</button>
 <button onclick="show('add')">+ ثبت ملک</button>
 <button onclick="show('contacts')">دفترچه تلفن</button>
-<button onclick="show('list')">زونکن فایل ها</button>
+<button onclick="show('list')">زونکن فایل‌ها</button>
 </nav>
 
 <section id="home" class="panel">
 <h3>خوش آمدید به املاک بهزاد</h3>
-<p class="muted">مدیریت و جستجوی فایل های ملکی شما</p>
-<input id="search" placeholder="جستجو نام ملک، منطقه یا نوع ملک..." oninput="render()">
+<p class="muted">برای پیدا کردن سریع فایل‌ها از جستجو و فیلترهای پیشرفته استفاده کنید.</p>
+<input id="search" placeholder="جستجو عنوان، نوع ملک، استان، شهر، محله، آدرس یا توضیحات..." oninput="render()">
+<div id="homeFilters"></div>
 <div id="latest"></div>
 </section>
 
 <section id="add" class="panel hidden">
 <h3>ثبت فایل جدید</h3>
+
 <form id="propertyForm">
+
 <label>عنوان ملک</label>
-<input id="title" required placeholder="مثلاً زمین مسکونی رودسر">
+<input id="title" required placeholder="مثلاً آپارتمان ۹۰ متری شهرک انصاری">
 
 <div class="grid">
-<div><label>نوع ملک</label>
+<div>
+<label>نوع ملک</label>
 <select id="type">
-<option>زمین مسکونی</option><option>زمین تجاری</option>
-<option>زمین کشاورزی</option><option>آپارتمان</option>
-<option>ویلا</option><option>مغازه</option><option>باغ</option>
-</select></div>
-<div><label>نوع معامله</label>
-<select id="deal"><option>فروش</option><option>اجاره</option><option>معاوضه</option></select></div>
+<option>آپارتمان</option>
+<option>ویلا</option>
+<option>زمین مسکونی</option>
+<option>زمین تجاری</option>
+<option>زمین کشاورزی</option>
+<option>مغازه</option>
+<option>باغ</option>
+<option>سایر</option>
+</select>
 </div>
+<div>
+<label>نوع معامله</label>
+<select id="deal">
+<option>فروش</option>
+<option>اجاره</option>
+<option>معاوضه</option>
+</select>
+</div>
+</div>
+
+<h3>آدرس ملک</h3>
+
+<div class="grid3">
+<div>
+<label>استان</label>
+<input id="province" value="گیلان" placeholder="مثلاً گیلان">
+</div>
+<div>
+<label>شهر</label>
+<input id="city" value="رودسر" placeholder="مثلاً رودسر">
+</div>
+<div>
+<label>محله / منطقه</label>
+<input id="district" placeholder="مثلاً شهرک انصاری">
+</div>
+</div>
+
+<label>توضیحات تکمیلی و آدرس دقیق</label>
+<textarea id="addressDetails" rows="2" placeholder="نام خیابان، کوچه، پلاک یا نشانی دقیق..."></textarea>
 
 <div class="grid">
-<div><label>شهر و منطقه</label><input id="location" placeholder="مثلاً رودسر، انصاری"></div>
-<div><label>متراژ (متر)</label><input id="area" type="number" min="0" required oninput="calc()"></div>
+<div>
+<label>متراژ (متر مربع)</label>
+<input id="area" type="number" min="0" required oninput="calc()" placeholder="مثلاً ۹۰">
 </div>
-
+<div>
 <label>قیمت هر متر (تومان)</label>
 <input id="rate" type="number" min="0" oninput="calc()" placeholder="مثلاً ۱۷۰۰۰۰۰۰">
+</div>
+</div>
 
 <div class="property">
-<span class="muted">قیمت کل محاسبه شده:</span>
+<span class="muted">قیمت کل محاسبه‌شده:</span>
 <h3 class="price" id="total">۰ تومان</h3>
+</div>
+
+<div class="grid">
+<div>
+<label>تعداد اتاق خواب</label>
+<select id="rooms">
+<option value="">نامشخص</option>
+<option>۱</option>
+<option>۲</option>
+<option>۳</option>
+<option>۴</option>
+<option>۵ یا بیشتر</option>
+</select>
+</div>
+<div>
+<label>طبقه واحد</label>
+<input id="floor" type="number" min="0" placeholder="مثلاً ۲">
+</div>
+</div>
+
+<div class="grid">
+<div>
+<label>تعداد طبقات ساختمان</label>
+<input id="buildingFloors" type="number" min="0" placeholder="مثلاً ۵">
+</div>
+<div>
+<label>وضعیت ملک</label>
+<select id="status">
+<option>موجود</option>
+<option>در حال مذاکره</option>
+<option>فروخته‌شده</option>
+<option>اجاره‌رفته</option>
+<option>بایگانی</option>
+</select>
+</div>
+</div>
+
+<div class="grid">
+<div>
+<label>نوع سند</label>
+<select id="deed">
+<option value="">نامشخص</option>
+<option>تک‌برگ</option>
+<option>شش‌دانگ</option>
+<option>قولنامه‌ای</option>
+<option>نسق</option>
+<option>سایر</option>
+</select>
+</div>
+<div>
+<label>کاربری</label>
+<select id="usage">
+<option value="">نامشخص</option>
+<option>مسکونی</option>
+<option>تجاری</option>
+<option>اداری</option>
+<option>کشاورزی</option>
+<option>مختلط</option>
+</select>
+</div>
+</div>
+
+<div class="checks">
+<label><input id="parking" type="checkbox"> پارکینگ</label>
+<label><input id="storage" type="checkbox"> انباری</label>
+<label><input id="elevator" type="checkbox"> آسانسور</label>
+<label><input id="balcony" type="checkbox"> بالکن</label>
 </div>
 
 <label>نام مالک</label>
@@ -112,7 +225,7 @@ footer{text-align:center;padding:25px;color:#8290a4;font-size:11px}
 
 <div id="privateBox">
 <strong>🔒 اطلاعات محرمانه مدیر</strong>
-<p class="muted">قیمت واقعی مالک و یادداشت خصوصی</p>
+<p class="muted">این نسخه هنوز ورود امن و سطح دسترسی واقعی ندارد؛ برای اطلاعات واقعی محرمانه تا زمان راه‌اندازی احراز هویت و پایگاه داده امن استفاده نکنید.</p>
 <label>قیمت متری مالک (تومان)</label>
 <input id="ownerPrice" type="number" placeholder="مثلاً ۱۶۰۰۰۰۰۰">
 <label>یادداشت خصوصی</label>
@@ -125,7 +238,9 @@ footer{text-align:center;padding:25px;color:#8290a4;font-size:11px}
 </section>
 
 <section id="list" class="panel hidden">
-<h3>زونکن فایل های املاک</h3>
+<h3>زونکن فایل‌های املاک</h3>
+<input id="listSearch" placeholder="جستجوی سریع در فایل‌ها..." oninput="render()">
+<div id="filters"></div>
 <div id="properties"></div>
 </section>
 
@@ -137,7 +252,12 @@ footer{text-align:center;padding:25px;color:#8290a4;font-size:11px}
 <label>شماره موبایل</label>
 <input id="contactPhone" required>
 <label>نوع شخص</label>
-<select id="contactType"><option>مالک</option><option>خریدار</option><option>مستأجر</option><option>همکار</option></select>
+<select id="contactType">
+<option>مالک</option>
+<option>خریدار</option>
+<option>مستأجر</option>
+<option>همکار</option>
+</select>
 <button>ذخیره مخاطب</button>
 </form>
 <div id="contactsList"></div>
@@ -153,118 +273,457 @@ let contacts=JSON.parse(localStorage.getItem('contacts')||'[]');
 
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
 const money=n=>fa(n)+' تومان';
+const val=id=>document.getElementById(id)?.value?.trim()||'';
+const checked=id=>document.getElementById(id)?.checked||false;
+
+function normalizeOldRecords(){
+ properties=properties.map(p=>{
+  if(!p.province&&!p.city&&!p.district){
+   const parts=(p.location||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean);
+   p.province=parts.length>1?'گیلان':'';
+   p.city=parts.length>1?parts[0]:'';
+   p.district=parts.length>1?parts.slice(1).join('، '):(parts[0]||'');
+   p.addressDetails=p.addressDetails||'';
+  }
+  p.rooms=p.rooms||'';
+  p.floor=p.floor||'';
+  p.buildingFloors=p.buildingFloors||'';
+  p.deed=p.deed||'';
+  p.usage=p.usage||'';
+  p.parking=!!p.parking;
+  p.storage=!!p.storage;
+  p.elevator=!!p.elevator;
+  p.balcony=!!p.balcony;
+  p.status=p.status||'موجود';
+  return p;
+ });
+}
+
+normalizeOldRecords();
 
 function save(){
-localStorage.setItem('properties',JSON.stringify(properties));
-localStorage.setItem('contacts',JSON.stringify(contacts));
-update();
+ localStorage.setItem('properties',JSON.stringify(properties));
+ localStorage.setItem('contacts',JSON.stringify(contacts));
+ update();
 }
 
 function show(id){
-document.querySelectorAll('.container section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-if(id==='list')render();
-if(id==='contacts')renderContacts();
+ document.querySelectorAll('.container section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='list')render();
+ if(id==='contacts')renderContacts();
 }
 
 function calc(){
-let a=Number(document.getElementById('area').value)||0;
-let r=Number(document.getElementById('rate').value)||0;
-document.getElementById('total').textContent=money(a*r);
+ const a=Number(val('area'))||0;
+ const r=Number(val('rate'))||0;
+ document.getElementById('total').textContent=money(a*r);
 }
 
 document.getElementById('propertyForm').onsubmit=async e=>{
-e.preventDefault();
-let files=[...document.getElementById('photos').files];
-let photos=[];
-for(let f of files){
-if(f.size>800000){alert('حجم هر عکس باید کمتر از ۸۰۰ کیلوبایت باشد.');return;}
-photos.push(await new Promise(resolve=>{
-let reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.readAsDataURL(f);
-}));
-}
-properties.unshift({
-id:Date.now(),
-title:title.value,type:type.value,deal:deal.value,
-location:location.value,area:Number(area.value),
-rate:Number(rate.value),owner:owner.value,
-phone:phone.value,description:description.value,
-ownerPrice:Number(ownerPrice.value),
-privateNote:privateNote.value,photos,status:'موجود'
-});
-save();e.target.reset();total.textContent='۰ تومان';
-alert('فایل با موفقیت ثبت شد.');
-show('list');
+ e.preventDefault();
+
+ const files=[...document.getElementById('photos').files];
+ const photos=[];
+
+ for(const f of files){
+  if(f.size>800000){
+   alert('حجم هر عکس باید کمتر از ۸۰۰ کیلوبایت باشد.');
+   return;
+  }
+  photos.push(await new Promise(resolve=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.readAsDataURL(f);
+  }));
+ }
+
+ properties.unshift({
+  id:Date.now(),
+  title:val('title'),
+  type:val('type'),
+  deal:val('deal'),
+  province:val('province'),
+  city:val('city'),
+  district:val('district'),
+  addressDetails:val('addressDetails'),
+  location:[val('province'),val('city'),val('district'),val('addressDetails')].filter(Boolean).join('، '),
+  area:Number(val('area')),
+  rate:Number(val('rate')),
+  owner:val('owner'),
+  phone:val('phone'),
+  rooms:val('rooms'),
+  floor:val('floor'),
+  buildingFloors:val('buildingFloors'),
+  status:val('status'),
+  deed:val('deed'),
+  usage:val('usage'),
+  parking:checked('parking'),
+  storage:checked('storage'),
+  elevator:checked('elevator'),
+  balcony:checked('balcony'),
+  description:val('description'),
+  ownerPrice:Number(val('ownerPrice')),
+  privateNote:val('privateNote'),
+  photos,
+  status:val('status')||'موجود'
+ });
+
+ save();
+ e.target.reset();
+
+ document.getElementById('province').value='گیلان';
+ document.getElementById('city').value='رودسر';
+ document.getElementById('total').textContent='۰ تومان';
+
+ alert('فایل با موفقیت ثبت شد.');
+ show('list');
 };
 
 document.getElementById('contactForm').onsubmit=e=>{
-e.preventDefault();
-contacts.push({name:contactName.value,phone:contactPhone.value,type:contactType.value});
-save();e.target.reset();renderContacts();
+ e.preventDefault();
+ contacts.push({
+  name:val('contactName'),
+  phone:val('contactPhone'),
+  type:val('contactType')
+ });
+ save();
+ e.target.reset();
+ renderContacts();
 };
 
 function update(){
-count.textContent=fa(properties.length);
-active.textContent=fa(properties.filter(p=>p.status==='موجود').length);
-contactsCount.textContent=fa(contacts.length);
-render();
+ document.getElementById('count').textContent=fa(properties.length);
+ document.getElementById('active').textContent=fa(properties.filter(p=>p.status==='موجود').length);
+ document.getElementById('contactsCount').textContent=fa(contacts.length);
+ render();
+}
+
+function filterMarkup(prefix){
+ return `
+ <div class="filter-panel">
+  <div class="filter-title">
+   <strong>فیلترهای پیشرفته</strong>
+   <button type="button" class="secondary" onclick="resetFilters('${prefix}')">پاک کردن فیلترها</button>
+  </div>
+
+  <div class="grid">
+   <div>
+    <label>نوع ملک</label>
+    <select id="${prefix}Type" onchange="render()">
+     <option value="">همه انواع</option>
+     <option>آپارتمان</option>
+     <option>ویلا</option>
+     <option>زمین مسکونی</option>
+     <option>زمین تجاری</option>
+     <option>زمین کشاورزی</option>
+     <option>مغازه</option>
+     <option>باغ</option>
+     <option>سایر</option>
+    </select>
+   </div>
+   <div>
+    <label>نوع معامله</label>
+    <select id="${prefix}Deal" onchange="render()">
+     <option value="">همه معاملات</option>
+     <option>فروش</option>
+     <option>اجاره</option>
+     <option>معاوضه</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="grid3">
+   <div>
+    <label>استان</label>
+    <input id="${prefix}Province" placeholder="مثلاً گیلان" oninput="render()">
+   </div>
+   <div>
+    <label>شهر</label>
+    <input id="${prefix}City" placeholder="مثلاً رودسر" oninput="render()">
+   </div>
+   <div>
+    <label>محله / منطقه</label>
+    <input id="${prefix}District" placeholder="مثلاً شهرک انصاری" oninput="render()">
+   </div>
+  </div>
+
+  <div class="grid">
+   <div>
+    <label>حداقل قیمت کل (تومان)</label>
+    <input id="${prefix}MinPrice" type="number" min="0" placeholder="بدون محدودیت" oninput="render()">
+   </div>
+   <div>
+    <label>حداکثر قیمت کل (تومان)</label>
+    <input id="${prefix}MaxPrice" type="number" min="0" placeholder="مثلاً ۵۰۰۰۰۰۰۰۰۰" oninput="render()">
+   </div>
+  </div>
+
+  <div class="grid">
+   <div>
+    <label>حداقل متراژ</label>
+    <input id="${prefix}MinArea" type="number" min="0" oninput="render()">
+   </div>
+   <div>
+    <label>حداکثر متراژ</label>
+    <input id="${prefix}MaxArea" type="number" min="0" oninput="render()">
+   </div>
+  </div>
+
+  <div class="grid">
+   <div>
+    <label>حداقل قیمت هر متر (تومان)</label>
+    <input id="${prefix}MinRate" type="number" min="0" oninput="render()">
+   </div>
+   <div>
+    <label>حداکثر قیمت هر متر (تومان)</label>
+    <input id="${prefix}MaxRate" type="number" min="0" oninput="render()">
+   </div>
+  </div>
+
+  <div class="grid">
+   <div>
+    <label>تعداد اتاق خواب</label>
+    <select id="${prefix}Rooms" onchange="render()">
+     <option value="">همه</option>
+     <option>۱</option>
+     <option>۲</option>
+     <option>۳</option>
+     <option>۴</option>
+     <option>۵ یا بیشتر</option>
+    </select>
+   </div>
+   <div>
+    <label>وضعیت فایل</label>
+    <select id="${prefix}Status" onchange="render()">
+     <option value="">همه وضعیت‌ها</option>
+     <option>موجود</option>
+     <option>در حال مذاکره</option>
+     <option>فروخته‌شده</option>
+     <option>اجاره‌رفته</option>
+     <option>بایگانی</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="grid">
+   <div>
+    <label>نوع سند</label>
+    <select id="${prefix}Deed" onchange="render()">
+     <option value="">همه</option>
+     <option>تک‌برگ</option>
+     <option>شش‌دانگ</option>
+     <option>قولنامه‌ای</option>
+     <option>نسق</option>
+     <option>سایر</option>
+    </select>
+   </div>
+   <div>
+    <label>کاربری</label>
+    <select id="${prefix}Usage" onchange="render()">
+     <option value="">همه</option>
+     <option>مسکونی</option>
+     <option>تجاری</option>
+     <option>اداری</option>
+     <option>کشاورزی</option>
+     <option>مختلط</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="checks">
+   <label><input type="checkbox" id="${prefix}Parking" onchange="render()"> پارکینگ</label>
+   <label><input type="checkbox" id="${prefix}Storage" onchange="render()"> انباری</label>
+   <label><input type="checkbox" id="${prefix}Elevator" onchange="render()"> آسانسور</label>
+   <label><input type="checkbox" id="${prefix}Balcony" onchange="render()"> بالکن</label>
+  </div>
+ </div>`;
+}
+
+document.getElementById('filters').innerHTML=filterMarkup('f');
+document.getElementById('homeFilters').innerHTML=filterMarkup('h');
+
+function resetFilters(prefix){
+ const ids=[
+ 'Type','Deal','Province','City','District',
+ 'MinPrice','MaxPrice','MinArea','MaxArea',
+ 'MinRate','MaxRate','Rooms','Status','Deed',
+ 'Usage','Parking','Storage','Elevator','Balcony'
+ ];
+
+ ids.forEach(s=>{
+  const el=document.getElementById(prefix+s);
+  if(el){
+   if(el.type==='checkbox')el.checked=false;
+   else el.value='';
+  }
+ });
+
+ render();
+}
+
+function getFilter(prefix){
+ const get=s=>document.getElementById(prefix+s);
+ const num=s=>Number(get(s)?.value||0);
+
+ return {
+  type:get('Type').value,
+  deal:get('Deal').value,
+  province:get('Province').value.trim().toLowerCase(),
+  city:get('City').value.trim().toLowerCase(),
+  district:get('District').value.trim().toLowerCase(),
+  minPrice:num('MinPrice'),
+  maxPrice:num('MaxPrice'),
+  minArea:num('MinArea'),
+  maxArea:num('MaxArea'),
+  minRate:num('MinRate'),
+  maxRate:num('MaxRate'),
+  rooms:get('Rooms').value,
+  status:get('Status').value,
+  deed:get('Deed').value,
+  usage:get('Usage').value,
+  parking:get('Parking').checked,
+  storage:get('Storage').checked,
+  elevator:get('Elevator').checked,
+  balcony:get('Balcony').checked
+ };
+}
+
+function matches(p,f){
+ const total=(Number(p.area)||0)*(Number(p.rate)||0);
+ const province=(p.province||'').toLowerCase();
+ const city=(p.city||'').toLowerCase();
+ const district=(p.district||'').toLowerCase();
+
+ return (!f.type||p.type===f.type)&&
+ (!f.deal||p.deal===f.deal)&&
+ (!f.province||province.includes(f.province))&&
+ (!f.city||city.includes(f.city))&&
+ (!f.district||district.includes(f.district))&&
+ (!f.minPrice||total>=f.minPrice)&&
+ (!f.maxPrice||total<=f.maxPrice)&&
+ (!f.minArea||Number(p.area)>=f.minArea)&&
+ (!f.maxArea||Number(p.area)<=f.maxArea)&&
+ (!f.minRate||Number(p.rate)>=f.minRate)&&
+ (!f.maxRate||Number(p.rate)<=f.maxRate)&&
+ (!f.rooms||String(p.rooms)===f.rooms)&&
+ (!f.status||p.status===f.status)&&
+ (!f.deed||p.deed===f.deed)&&
+ (!f.usage||p.usage===f.usage)&&
+ (!f.parking||p.parking)&&
+ (!f.storage||p.storage)&&
+ (!f.elevator||p.elevator)&&
+ (!f.balcony||p.balcony);
 }
 
 function render(){
-let q=(document.getElementById('search')?.value||'').trim().toLowerCase();
-let filtered=properties.filter(p=>(p.title+' '+p.location+' '+p.type).toLowerCase().includes(q));
-let html=filtered.map(p=>`
-<div class="property">
-<h4>${p.title}</h4>
-<div class="muted">${p.type} | ${p.location}</div>
-<p>متراژ: ${fa(p.area)} متر</p>
-<p>قیمت متری: ${money(p.rate)}</p>
-<p class="price">قیمت کل: ${money(p.area*p.rate)}</p>
-<p class="muted">مالک: ${p.owner||'ثبت نشده'}</p>
-${p.photos?.length?`<p>${fa(p.photos.length)} عکس ثبت شده</p>`:''}
-<p>${p.description||''}</p>
-<button onclick="share(${p.id})">اشتراک گذاری</button>
-<button class="secondary" onclick="showPrivate(${p.id})">اطلاعات مدیر</button>
-<button class="secondary" onclick="removeProperty(${p.id})">حذف</button>
-<div id="secret${p.id}" class="hidden">
-<p>قیمت مالک: ${money(p.ownerPrice)}</p>
-<p>یادداشت: ${p.privateNote||'ندارد'}</p>
-</div>
-</div>`).join('');
-document.getElementById('properties').innerHTML=html||'<p>هنوز فایلی ثبت نشده است.</p>';
-document.getElementById('latest').innerHTML=properties.slice(0,3).map(p=>`<div class="property">${p.title} - ${money(p.area*p.rate)}</div>`).join('');
+ const query=(
+  (document.getElementById('search')?.value||'')+' '+
+  (document.getElementById('listSearch')?.value||'')
+ ).trim().toLowerCase();
+
+ const activeSection=document.getElementById('list').classList.contains('hidden')?'h':'f';
+ const f=getFilter(activeSection);
+
+ const filtered=properties.filter(p=>{
+  const hay=[
+   p.title,p.type,p.deal,p.province,p.city,p.district,
+   p.addressDetails,p.location,p.description,p.owner,
+   p.phone,p.deed,p.usage
+  ].join(' ').toLowerCase();
+
+  return (!query||hay.includes(query))&&matches(p,f);
+ });
+
+ const html=filtered.map(p=>`
+ <div class="property">
+  <h4>${escapeHtml(p.title||'بدون عنوان')}</h4>
+  <div class="muted">${escapeHtml(p.type||'')} | ${escapeHtml(p.deal||'')} | ${escapeHtml(p.status||'موجود')}</div>
+
+  <p>${[p.province,p.city,p.district,p.addressDetails].filter(Boolean).map(escapeHtml).join('، ')||escapeHtml(p.location||'آدرس ثبت نشده')}</p>
+
+  <p>متراژ: ${fa(p.area)} متر | قیمت متری: ${money(p.rate)}</p>
+
+  <p class="price">قیمت کل: ${money((Number(p.area)||0)*(Number(p.rate)||0))}</p>
+
+  <div>
+   ${p.rooms?`<span class="badge">${escapeHtml(p.rooms)} خواب</span>`:''}
+   ${p.deed?`<span class="badge">${escapeHtml(p.deed)}</span>`:''}
+   ${p.parking?'<span class="badge">پارکینگ</span>':''}
+   ${p.storage?'<span class="badge">انباری</span>':''}
+   ${p.elevator?'<span class="badge">آسانسور</span>':''}
+   ${p.balcony?'<span class="badge">بالکن</span>':''}
+  </div>
+
+  <p class="muted">مالک: ${escapeHtml(p.owner||'ثبت نشده')} ${p.phone?'| '+escapeHtml(p.phone):''}</p>
+
+  ${p.photos?.length?`<p class="muted">${fa(p.photos.length)} عکس ثبت شده</p>`:''}
+
+  <p>${escapeHtml(p.description||'')}</p>
+
+  <button onclick="share(${p.id})">اشتراک‌گذاری</button>
+  <button class="secondary" onclick="showPrivate(${p.id})">اطلاعات خصوصی</button>
+  <button class="secondary" onclick="removeProperty(${p.id})">حذف</button>
+
+  <div id="secret${p.id}" class="hidden">
+   <p>قیمت مالک: ${money(p.ownerPrice)}</p>
+   <p>یادداشت خصوصی: ${escapeHtml(p.privateNote||'ندارد')}</p>
+  </div>
+ </div>`).join('');
+
+ const target=document.getElementById(activeSection==='h'?'latest':'properties');
+
+ if(target){
+  target.innerHTML=
+   `<div class="result-count">تعداد فایل‌های منطبق: ${fa(filtered.length)}</div>`+
+   (html||'<p class="muted">فایلی با این مشخصات پیدا نشد. فیلترها را تغییر دهید.</p>');
+ }
+}
+
+function escapeHtml(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
 }
 
 function showPrivate(id){
-let el=document.getElementById('secret'+id);
-el.classList.toggle('hidden');
+ document.getElementById('secret'+id)?.classList.toggle('hidden');
 }
 
 function removeProperty(id){
-if(confirm('این فایل حذف شود؟')){
-properties=properties.filter(p=>p.id!==id);save();
-}
+ if(confirm('این فایل حذف شود؟')){
+  properties=properties.filter(p=>p.id!==id);
+  save();
+ }
 }
 
 function share(id){
-let p=properties.find(x=>x.id===id);
-let text=`${p.title}\n${p.location}\nمتراژ: ${p.area} متر\nقیمت متری: ${money(p.rate)}\nقیمت کل: ${money(p.area*p.rate)}\n${p.description||''}`;
-if(navigator.share){
-navigator.share({title:p.title,text});
-}else{
-window.open('https://wa.me/?text='+encodeURIComponent(text));
-}
+ const p=properties.find(x=>x.id===id);
+ if(!p)return;
+
+ const address=[
+  p.province,p.city,p.district,p.addressDetails
+ ].filter(Boolean).join('، ');
+
+ const text=
+ `${p.title}\n${address}\nمتراژ: ${p.area} متر\nقیمت متری: ${money(p.rate)}\nقیمت کل: ${money(p.area*p.rate)}\n${p.description||''}`;
+
+ if(navigator.share)navigator.share({title:p.title,text});
+ else window.open('https://wa.me/?text='+encodeURIComponent(text));
 }
 
 function renderContacts(){
-document.getElementById('contactsList').innerHTML=contacts.map(c=>`
-<div class="property">
-<strong>${c.name}</strong> - ${c.type}
-<p>${c.phone}</p>
-<a href="tel:${c.phone}">تماس با مخاطب</a>
-</div>`).join('')||'<p>مخاطبی ثبت نشده است.</p>';
+ document.getElementById('contactsList').innerHTML=contacts.map(c=>`
+ <div class="property">
+  <strong>${escapeHtml(c.name)}</strong> - ${escapeHtml(c.type)}
+  <p>${escapeHtml(c.phone)}</p>
+  <a href="tel:${encodeURIComponent(c.phone)}">تماس با مخاطب</a>
+ </div>
+ `).join('')||'<p>مخاطبی ثبت نشده است.</p>';
 }
 
 update();
